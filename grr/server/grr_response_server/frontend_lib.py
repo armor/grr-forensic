@@ -96,6 +96,12 @@ class FrontEndServer(object):
         fleetspeak_validation_info=fleetspeak_validation_tags,
     )
 
+    # Index the client immediately with minimal keywords so it appears
+    # in the Admin UI client list right after enrollment, without waiting
+    # for the Interrogate flow to complete.
+    keywords = [".", client_id.lower()]
+    data_store.REL_DB.AddClientKeywords(client_id, keywords)
+
     return None
 
   legacy_well_known_session_ids = set([
